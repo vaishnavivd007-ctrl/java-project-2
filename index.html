@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple and interactive Contact Book built with HTML, CSS and JavaScript.">
+  <title>Contact Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="Contact Book home">
+      <span class="brand-icon">▣</span><span>Contact Book</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="operations">Operations</button>
+      <button class="nav-link" data-page="result">Result</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-book" aria-hidden="true">👤</div>
+        <h1>My Contacts</h1>
+        <p>Choose a contact to view details or manage your address book.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search by name, phone or email..." aria-label="Search contacts">
+        </label>
+        <button class="primary-btn" id="addContactBtn">＋ Add Contact</button>
+      </div>
+      <div id="contactList" class="contact-list" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state hidden">No contacts found. Add a contact to get started.</p>
+    </section>
+
+    <section id="detailPage" class="page">
+      <div class="page-heading"><h1>Contact Details</h1><p>Personal information and contact details.</p></div>
+      <article id="detailCard" class="detail-card"></article>
+      <div class="button-row">
+        <button class="secondary-btn" data-page="home">← Back to Home</button>
+        <button class="primary-btn" id="editContactBtn">Edit Contact</button>
+      </div>
+    </section>
+
+    <section id="operationsPage" class="page">
+      <div class="page-heading"><h1>Contact Operation Quiz</h1><p>Test your understanding of contact book operations.</p></div>
+      <form id="quizForm" class="quiz-card">
+        <div id="quizQuestions"></div>
+        <button class="primary-btn submit-btn" type="submit">Submit Answers</button>
+      </form>
+    </section>
+
+    <section id="resultPage" class="page">
+      <div class="page-heading"><h1>Result</h1><p>Your latest quiz performance.</p></div>
+      <div class="result-card">
+        <div class="success-icon">✓</div>
+        <h2 id="resultTitle">Quiz Completed!</h2>
+        <div class="score-panel">
+          <p>Your Score: <strong id="scoreText">—</strong></p>
+          <p>Status: <strong id="statusText">Not attempted yet</strong></p>
+        </div>
+        <button class="primary-btn" data-page="home">⌂ Back to Home</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="contactDialog" class="contact-dialog">
+    <form id="contactForm" method="dialog">
+      <div class="dialog-heading">
+        <div><h2 id="dialogTitle">Add New Contact</h2><p>Enter the contact information below.</p></div>
+        <button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button>
+      </div>
+      <input type="hidden" id="contactId">
+      <label>Full Name <input id="nameInput" required maxlength="60" placeholder="e.g. Alice Johnson"></label>
+      <label>Category <select id="categoryInput"><option>Friend</option><option>Family</option><option>College</option><option>Work</option><option>Other</option></select></label>
+      <label>Phone Number <input id="phoneInput" required type="tel" maxlength="20" placeholder="+91 98765 43210"></label>
+      <label>Email Address <input id="emailInput" type="email" maxlength="100" placeholder="name@example.com"></label>
+      <label>Address <textarea id="addressInput" rows="2" maxlength="180" placeholder="Street, city"></textarea></label>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" id="cancelDialog">Cancel</button>
+        <button type="submit" class="primary-btn">Save Contact</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>Contact Book Project · Built with HTML5, CSS3 and JavaScript</footer>
+  <script src="script.js"></script>
+</body>
+</html>
